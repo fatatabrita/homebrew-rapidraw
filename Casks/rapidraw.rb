@@ -8,14 +8,13 @@ cask "rapidraw" do
   desc "Non-destructive RAW photo editor"
   homepage "https://github.com/CyberTimon/RapidRAW"
 
-  depends_on arch: :arm
+  depends_on arch: :arm64
   depends_on macos: :sequoia
 
   app "RapidRAW.app"
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "RapidRAW.app"],
-        base: :appdir
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/RapidRAW.app"]
   end
 end
